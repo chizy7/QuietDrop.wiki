@@ -97,4 +97,4 @@ If you encounter issues not covered here:
 
 - Learn about QuietDrop's [Security Model](Security-Model)
 - Explore the [Architecture](Architecture) to understand how it works
-- Consider [contributing](https://github.com/chizy7/QuietDrop/blob/main/CONTRIBUTING.md) to the project
+- Consider [contributing](https://github.com/chizy7/QuietDrop/blob/master/CONTRIBUTING.md) to the project
