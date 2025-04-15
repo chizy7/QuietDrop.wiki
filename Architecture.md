@@ -4,14 +4,70 @@ This page describes the overall architecture of QuietDrop, its components, and h
 
 ## System Overview
 
-QuietDrop follows a client-server architecture for message exchange, with end-to-end encryption ensuring that only intended recipients can decrypt messages.
+QuietDrop now follows a modern architecture with a shared core library and multiple interface options: a CLI for command-line operations and a cross-platform application built with Tauri 2.0 for desktop and mobile devices.
 
+```mermaid
+graph TD
+    subgraph "QuietDrop System"
+        subgraph "Core Library"
+            A[Authentication Module] --> Core[quietdrop-core]
+            E[Encryption Module] --> Core
+            M[Message Module] --> Core
+            C[Client Module] --> Core
+            S[Server Module] --> Core
+        end
+        
+        subgraph "Interfaces"
+            CLI[Command Line Interface] --> Core
+            
+            subgraph "Tauri Application"
+                TA[Tauri Backend] --> Core
+                YF[Yew Frontend] <--> TA
+                TA --> DP[Desktop Platforms]
+                TA --> MP[Mobile Platforms]
+            end
+        end
+        
+        Server[Server Instance] <--> CLI
+        Server <--> TA
+    end
+    
+    DP --> Windows[Windows]
+    DP --> MacOS[macOS]
+    DP --> Linux[Linux]
+    MP --> Android[Android]
+    MP --> iOS[iOS]
+    
+    Client1[Client 1] <-->|Encrypted Messages| Server
+    Client2[Client 2] <-->|Encrypted Messages| Server
 ```
-┌─────────┐                ┌─────────┐                ┌─────────┐
-│         │◄──Encrypted──►│         │◄──Encrypted──►│         │
-│ Client A│    Messages    │ Server  │    Messages    │ Client B│
-│         │                │         │                │         │
-└─────────┘                └─────────┘                └─────────┘
+
+## Project Structure
+
+QuietDrop uses a Rust workspace with multiple crates:
+
+```mermaid
+graph TD
+    W[Workspace] --> Core[quietdrop-core]
+    W --> CLI[quietdrop-cli]
+    W --> Tauri[quietdrop-tauri]
+    
+    Core --> A[authentication.rs]
+    Core --> E[encryption.rs]
+    Core --> M[message.rs]
+    Core --> C[client.rs]
+    Core --> S[server.rs]
+    
+    CLI --> main[main.rs]
+    
+    Tauri --> Frontend[Yew Frontend]
+    Tauri --> Backend[Tauri Backend]
+    
+    Frontend --> Components[UI Components]
+    Frontend --> Services[Service Layer]
+    
+    Backend --> Commands[Tauri Commands]
+    Backend --> Handlers[Event Handlers]
 ```
 
 ## Core Components
@@ -91,6 +147,44 @@ Handles server-side operations:
 pub async fn run_server(addr: &str, server_secret_key: &SecretKey) -> Result<(), Box<dyn std::error::Error>>
 ```
 
+## Tauri 2.0 Integration
+
+The Tauri 2.0 application provides a cross-platform interface for QuietDrop:
+
+### Yew Frontend
+
+Built entirely in Rust and compiled to WebAssembly:
+- Component-based UI architecture
+- State management using Yew hooks and contexts
+- Responsive design for desktop and mobile
+- Platform-specific adaptations
+
+### Tauri Backend
+
+Bridges the frontend with the core library:
+- Exposes core functionality through Tauri commands
+- Manages application state
+- Handles platform-specific features
+- Provides system integration (file system, notifications, etc.)
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant YewUI as Yew UI
+    participant TauriBackend as Tauri Backend
+    participant CoreLib as Core Library
+    participant Server
+    
+    User->>YewUI: Interact with UI
+    YewUI->>TauriBackend: Call Tauri command
+    TauriBackend->>CoreLib: Use core functionality
+    CoreLib->>Server: Send encrypted message
+    Server-->>CoreLib: Acknowledge message
+    CoreLib-->>TauriBackend: Return result
+    TauriBackend-->>YewUI: Update UI state
+    YewUI-->>User: Show confirmation
+```
+
 ## Data Flow
 
 ### Key Exchange
@@ -117,11 +211,14 @@ pub async fn run_server(addr: &str, server_secret_key: &SecretKey) -> Result<(),
 
 ## Technology Stack
 
-- **Language**: Rust (for memory safety and performance)
+- **Core Language**: Rust (for memory safety and performance)
+- **Frontend Framework**: Yew (Rust-based UI framework)
+- **Application Framework**: Tauri 2.0 (cross-platform deployment)
 - **Cryptography**: sodiumoxide (Rust bindings for libsodium)
 - **Networking**: Tokio (asynchronous runtime)
 - **Serialization**: Serde (for structuring messages)
 - **Password Hashing**: Argon2 (memory-hard function resistant to attacks)
+- **Database** (planned): SQLite with sqlx for persistent storage
 
 ## Security Considerations
 
@@ -129,57 +226,106 @@ pub async fn run_server(addr: &str, server_secret_key: &SecretKey) -> Result<(),
 - **Forward Secrecy**: Compromise of keys doesn't expose past communications
 - **Authentication**: Strong password hashing prevents credential theft
 - **Rate Limiting**: Protects against brute force and DoS attacks
+- **Process Isolation**: Tauri's architecture separates the frontend (WebView) from backend (Rust)
+- **Platform Security**: Leverages platform-specific security features on desktop and mobile
+
+## Cross-Platform Considerations
+
+```mermaid
+graph TD
+    subgraph "Platform-Specific Features"
+        subgraph "Desktop"
+            DT[System Tray]
+            DW[Multiple Windows]
+            DN[Desktop Notifications]
+            DFS[File System Access]
+        end
+        
+        subgraph "Mobile"
+            MP[Push Notifications]
+            MB[Biometric Authentication]
+            MC[Camera Access]
+            MPH[Photo Library]
+        end
+        
+        subgraph "Shared"
+            SE[Secure Storage]
+            SN[Network Communication]
+            SC[Clipboard Access]
+            SD[Dialog Windows]
+        end
+    end
+```
+
+- **UI Adaptation**: Components adapt to different screen sizes and input methods
+- **Platform Detection**: Runtime detection of platform for feature availability
+- **Resource Management**: Different strategies for desktop and mobile
+- **Permission Handling**: Platform-specific permission requests and management
 
 ## Future Architecture Extensions
 
-- **Database Backend**: For message persistence and user management
+- **Database Integration**: SQLite with sqlx for message persistence and user management
 - **Federation Protocol**: To allow communication between different QuietDrop servers
-- **Web Client**: Using WebAssembly for browser-based secure messaging
-- **Mobile Clients**: Native implementations for iOS and Android
+- **Push Notification Service**: For mobile message delivery
+- **Offline Capabilities**: Local-first architecture with synchronization
 
 ## Deployment Architecture
 
 Current deployment is simplified for development:
 
-```
-┌───────────────────────┐
-│                       │
-│    Single Machine     │
-│                       │
-│  ┌─────────┐ ┌─────┐  │
-│  │         │ │     │  │
-│  │ Server  │ │Client│  │
-│  │         │ │     │  │
-│  └─────────┘ └─────┘  │
-│                       │
-└───────────────────────┘
+```mermaid
+graph TD
+    subgraph "Development Environment"
+        Server[Server Instance]
+        CLI[CLI Client]
+        Desktop[Desktop App]
+        Mobile[Mobile App]
+        
+        CLI -->|Connects to| Server
+        Desktop -->|Connects to| Server
+        Mobile -->|Connects to| Server
+    end
 ```
 
 Future scalable deployment architecture:
 
-```
-┌──────────────┐     ┌──────────────┐     ┌──────────────┐
-│              │     │              │     │              │
-│  Server 1    │◄───►│  Load        │◄───►│  Server 2    │
-│  (Primary)   │     │  Balancer    │     │  (Replica)   │
-│              │     │              │     │              │
-└───────┬──────┘     └──────────────┘     └──────┬───────┘
-        │                                         │
-        ▼                                         ▼
-┌──────────────┐                          ┌──────────────┐
-│              │                          │              │
-│  Database 1  │◄────────Sync────────────►│  Database 2  │
-│              │                          │              │
-└──────────────┘                          └──────────────┘
-        ▲                                         ▲
-        │                                         │
-        │                                         │
-┌───────┴──────┐     ┌──────────────┐     ┌──────┴───────┐
-│              │     │              │     │              │
-│  Desktop     │     │  Web         │     │  Mobile      │
-│  Clients     │     │  Clients     │     │  Clients     │
-│              │     │              │     │              │
-└──────────────┘     └──────────────┘     └──────────────┘
+```mermaid
+graph TD
+    subgraph "Server Infrastructure"
+        LB[Load Balancer]
+        
+        subgraph "Server Cluster"
+            S1[Server 1]
+            S2[Server 2]
+            S3[Server 3]
+        end
+        
+        subgraph "Database Cluster"
+            DB1[(Primary DB)]
+            DB2[(Replica DB)]
+        end
+        
+        LB --> S1
+        LB --> S2
+        LB --> S3
+        
+        S1 <--> DB1
+        S2 <--> DB1
+        S3 <--> DB1
+        
+        DB1 <-->|Replication| DB2
+    end
+    
+    subgraph "Clients"
+        DC[Desktop Clients]
+        MC[Mobile Clients]
+    end
+    
+    DC --> LB
+    MC --> LB
 ```
 
-For more detailed technical information, please see the [API documentation](https://github.com/chizy7/QuietDrop/blob/master/docs/API.md).
+For more detailed technical information, please see:
+- [[API documentation](https://github.com/chizy7/QuietDrop/blob/master/docs/API.md)](https://github.com/chizy7/QuietDrop/blob/master/docs/API.md)
+- [[Tauri Architecture](https://github.com/chizy7/QuietDrop/blob/master/docs/TAURI_ARCHITECTURE.md)](https://github.com/chizy7/QuietDrop/blob/master/docs/TAURI_ARCHITECTURE.md)
+- [[Frontend Development Guide](https://github.com/chizy7/QuietDrop/blob/master/docs/FRONTEND_DEVELOPMENT.md)](https://github.com/chizy7/QuietDrop/blob/master/docs/FRONTEND_DEVELOPMENT.md)
