@@ -9,7 +9,7 @@
 
 ### Technical Documentation
 - [Architecture](Architecture)
-- [API Reference](API-Reference)
+- [API Reference](API)
 - [Security Model](Security-Model)
 
 ### Development
