@@ -9,17 +9,17 @@ Welcome to the official wiki for QuietDrop, an end-to-end encrypted messaging ap
 ## Navigation
 
 ### For Users
-- [[Getting Started](https://claude.ai/chat/Getting-Started)](Getting-Started) - How to install and use QuietDrop
-- [[FAQ](https://claude.ai/chat/FAQ)](FAQ) - Frequently asked questions
-- [[Security Overview](https://claude.ai/chat/Security-Model)](Security-Model) - Understanding QuietDrop's security features
-- [[Mobile Usage Guide](https://claude.ai/chat/Mobile-Usage-Guide)](Mobile-Usage-Guide) - Using QuietDrop on mobile devices
+- [Getting Started](Getting-Started) - How to install and use QuietDrop
+- [FAQ](FAQ) - Frequently asked questions
+- [Security Overview](Security-Model) - Understanding QuietDrop's security features
+- [Mobile Usage Guide](Mobile-Usage-Guide) - Using QuietDrop on mobile devices
 
 ### For Developers
-- [[Architecture](https://claude.ai/chat/Architecture)](Architecture) - System design and components
-- [[Development Guide](https://claude.ai/chat/Development-Guide)](Development-Guide) - Setting up your development environment
-- [[Tauri Integration](https://claude.ai/chat/Tauri-Integration)](Tauri-Integration) - Working with the Tauri framework
-- [[Cross-Platform Development](https://claude.ai/chat/Cross-Platform-Development)](Cross-Platform-Development) - Building for desktop and mobile
-- [[API Reference](https://github.com/chizy7/QuietDrop/blob/master/docs/API.md)](https://github.com/chizy7/QuietDrop/blob/master/docs/API.md) - Detailed API documentation
+- [Architecture](Architecture) - System design and components
+- [Development Guide](Development-Guide) - Setting up your development environment
+- [Tauri Integration](Tauri-Integration) - Working with the Tauri framework
+- [Cross-Platform Development](Cross-Platform-Development) - Building for desktop and mobile
+- [API Reference](API) - Detailed API documentation
 
 ## Project Overview
 
@@ -54,14 +54,14 @@ QuietDrop uses a Rust workspace with multiple crates:
 
 ### Desktop Installation
 
-1. Download the latest release for your platform from the [[Releases page](https://github.com/chizy7/QuietDrop/releases)](https://github.com/chizy7/QuietDrop/releases)
+1. Download the latest release for your platform from the [Releases page](https://github.com/chizy7/QuietDrop/releases)
 2. Run the installer and follow the on-screen instructions
 3. Launch QuietDrop from your applications menu
 
 ### Mobile Installation
 
 1. Download from Google Play Store (Android) or App Store (iOS) - Coming soon
-2. Alternatively, download the APK directly from the [[Releases page](https://github.com/chizy7/QuietDrop/releases)](https://github.com/chizy7/QuietDrop/releases)
+2. Alternatively, download the APK directly from the [Releases page](https://github.com/chizy7/QuietDrop/releases)
 3. Follow the installation prompts on your device
 
 ### Command Line Usage
@@ -78,12 +78,12 @@ quietdrop-cli client
 
 ## Contributing
 
-We welcome contributions to both the code and this wiki! Check out our [[Contributing Guide](https://github.com/chizy7/QuietDrop/blob/master/CONTRIBUTING.md)](https://github.com/chizy7/QuietDrop/blob/master/CONTRIBUTING.md) to get started.
+We welcome contributions to both the code and this wiki! Check out our [Contributing Guide](https://github.com/chizy7/QuietDrop/blob/master/CONTRIBUTING.md) to get started.
 
 ## Building From Source
 
-See our [[Development Guide](https://claude.ai/chat/Development-Guide)](Development-Guide) for detailed instructions on building QuietDrop from source code for various platforms.
+See our [Development Guide](Development-Guide) for detailed instructions on building QuietDrop from source code for various platforms.
 
 ## License
 
-QuietDrop is licensed under the [[MIT License](https://github.com/chizy7/QuietDrop/blob/master/LICENSE)](https://github.com/chizy7/QuietDrop/blob/master/LICENSE).
+QuietDrop is licensed under the [MIT License](https://github.com/chizy7/QuietDrop/blob/master/LICENSE).
