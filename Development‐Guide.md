@@ -597,7 +597,7 @@ If you need assistance:
 - Ask questions in [Discussions](https://github.com/chizy7/QuietDrop/discussions)
 - Consult the [Architecture](Architecture) documentation
 - Review the [API documentation](https://github.com/chizy7/QuietDrop/blob/master/docs/API.md)
-- Read the [Tauri documentation](https://tauri.app/v2/guides/)
+- Read the [Tauri documentation](https://tauri.app/start/)
 - Check the [Yew documentation](https://yew.rs/docs/tutorial)
 
 ## Next Steps
