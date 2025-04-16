@@ -241,4 +241,4 @@ If you discover security vulnerabilities in QuietDrop, please follow our [Securi
 1. NaCl / libsodium cryptography library: [https://nacl.cr.yp.to/](https://nacl.cr.yp.to/)
 2. Argon2 password hashing: [https://github.com/P-H-C/phc-winner-argon2](https://github.com/P-H-C/phc-winner-argon2)
 3. Signal Protocol (Double Ratchet): [https://signal.org/docs/](https://signal.org/docs/)
-4. Tauri Security Model: [https://tauri.app/v2/security/](https://tauri.app/v2/security/)
+4. Tauri Security Model: [https://tauri.app/v2/security/](https://tauri.app/security/)
