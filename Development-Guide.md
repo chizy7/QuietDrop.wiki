@@ -248,7 +248,27 @@ This guide provides instructions for setting up a development environment for Qu
    git commit -m "feat: add feature X to component Y"
    ```
 
-2. **Follow commit message conventions**
+2. **Sign your commits**
+   All commits to the master branch must be cryptographically signed. Set up signing once:
+   ```bash
+   # Configure GPG signing
+   git config --global user.signingkey YOUR_GPG_KEY_ID
+   git config --global commit.gpgsign true
+   
+   # Or configure SSH signing
+   git config --global gpg.format ssh
+   git config --global user.signingkey ~/.ssh/id_ed25519.pub
+   git config --global commit.gpgsign true
+   ```
+   
+   If needed, manually sign a commit:
+   ```bash
+   git commit -S -m "feat: add signed feature"
+   ```
+   
+   See our [CONTRIBUTING.md](https://github.com/chizy7/QuietDrop/blob/master/CONTRIBUTING.md#signed-commits) for complete setup instructions.
+
+3. **Follow commit message conventions**
    - Use a prefix to indicate the type of change:
      - `feat:` for new features
      - `fix:` for bug fixes
@@ -260,7 +280,7 @@ This guide provides instructions for setting up a development environment for Qu
      - `tauri:` for Tauri-specific changes
      - `mobile:` for mobile-specific changes
 
-3. **Push your branch**
+4. **Push your branch**
    ```bash
    git push origin feature/your-feature-name
    ```
@@ -272,6 +292,7 @@ This guide provides instructions for setting up a development environment for Qu
 3. Link any related issues with "Fixes #123" or "Relates to #456"
 4. Request reviews from maintainers
 5. Ensure CI workflows pass successfully
+6. **Note**: When your PR is merged to master, all commits must be signed. If you haven't set up commit signing, your PR may need to be squashed and signed by a maintainer.
 
 ### Addressing Review Feedback
 

@@ -128,6 +128,43 @@ cd quietdrop-tauri
 cargo tauri ios build
 ```
 
+### Setting Up Signed Commits
+
+QuietDrop requires all commits to the master branch to be cryptographically signed. This helps ensure the authenticity of contributions and is an important security measure for a cryptographic application.
+
+#### Setting up GPG signing
+
+1. **Generate a GPG key** (if you don't already have one):
+   ```bash
+   gpg --full-generate-key
+   ```
+
+2. **List your GPG keys** to get the key ID:
+   ```bash
+   gpg --list-secret-keys --keyid-format=long
+   ```
+   Look for a line like `sec   rsa4096/ABCDEF1234567890`
+
+3. **Configure Git to use your GPG key**:
+   ```bash
+   git config --global user.signingkey ABCDEF1234567890
+   git config --global commit.gpgsign true
+   ```
+
+4. **Add your GPG key to GitHub**:
+   - Export your GPG public key: `gpg --armor --export ABCDEF1234567890`
+   - Go to GitHub → Settings → SSH and GPG keys → New GPG key
+   - Paste your key and click "Add GPG key"
+
+#### Signing commits
+
+With the above configuration, your commits will be signed automatically. 
+When creating commits, you'll see a prompt to enter your GPG key passphrase.
+
+For more information, see:
+- [GitHub's guide on signing commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits)
+- [Our CONTRIBUTING.md document](https://github.com/chizy7/QuietDrop/blob/master/CONTRIBUTING.md#signed-commits)
+
 ## Basic Usage
 
 ### Using the Desktop/Mobile Application

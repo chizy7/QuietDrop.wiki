@@ -20,7 +20,7 @@ Welcome to the official wiki for QuietDrop, an end-to-end encrypted messaging ap
 - [Tauri Integration](Tauri-Integration) - Working with the Tauri framework
 - [Cross-Platform Development](Cross-Platform-Development) - Building for desktop and mobile
 - [API Reference](API) - Detailed API documentation
-- [Signed Commits](CONTRIBUTING.md#signed-commits) - Setting up GPG/SSH for secure contributions
+- [Signed Commits](https://github.com/chizy7/QuietDrop/blob/master/CONTRIBUTING.md#signed-commits) - Setting up GPG/SSH for secure contributions
 
 ## Project Overview
 

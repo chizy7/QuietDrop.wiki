@@ -140,6 +140,66 @@ Currently, QuietDrop requires an internet connection for messaging. Offline supp
 
 ## Development Questions
 
+### What are signed commits and why are they required?
+
+Signed commits are commits that have been cryptographically verified to come from a trusted contributor. QuietDrop requires signed commits for all contributions to the master branch for these reasons:
+
+1. **Authenticity verification**: Confirms that commits actually come from the claimed author
+2. **Security assurance**: Prevents attackers from pushing malicious code if they gain access to a contributor's GitHub account
+3. **Chain of custody**: Establishes a verifiable chain of code changes
+4. **Integrity**: Aligns with our security-focused approach to development
+
+### How do I set up signed commits?
+
+You can set up commit signing using either GPG or SSH keys:
+
+1. **Using GPG** (recommended):
+   ```bash
+   # Generate a GPG key if you don't have one
+   gpg --full-generate-key
+   
+   # Configure Git to use your key
+   git config --global user.signingkey YOUR_KEY_ID
+   git config --global commit.gpgsign true
+   
+   # Add your public key to GitHub
+   gpg --armor --export YOUR_KEY_ID
+   # Copy output and add to GitHub Settings → SSH and GPG keys
+   ```
+
+2. **Using SSH**:
+   ```bash
+   # Configure Git to use SSH signing
+   git config --global gpg.format ssh
+   git config --global user.signingkey ~/.ssh/id_ed25519.pub
+   git config --global commit.gpgsign true
+   ```
+
+See the [GitHub guide on signing commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits) for detailed instructions.
+
+### Why are my commits showing as "unverified" even after setting up signing?
+
+This usually happens for one of these reasons:
+
+1. You haven't added your public key to your GitHub account
+2. The email in your commit doesn't match the email associated with your GPG key
+3. Your GPG key has expired
+
+To fix this, verify that the email in your Git configuration matches the one in your GPG key:
+```bash
+git config --global user.email "email@example.com"
+```
+
+### What if I forgot to sign my commits in a pull request?
+
+If your PR contains unsigned commits, you have a few options:
+
+1. **Amend the commits**: You can use `git commit --amend --no-edit -S` and force push
+2. **Create a new branch with signed commits**: Create a new branch, cherry-pick your changes with signing, and create a new PR
+3. **Ask for a squash merge**: A repository maintainer can squash and sign your commits during the merge
+
+For detailed instructions, see our [Contributing Guide](https://github.com/chizy7/QuietDrop/blob/master/CONTRIBUTING.md#signed-commits).
+
 ### How can I contribute to QuietDrop?
 
 We welcome contributions! See our [Contributing Guide](https://github.com/chizy7/QuietDrop/blob/master/CONTRIBUTING.md) for details on how to get involved.
