@@ -20,6 +20,7 @@ Welcome to the official wiki for QuietDrop, an end-to-end encrypted messaging ap
 - [Tauri Integration](Tauri-Integration) - Working with the Tauri framework
 - [Cross-Platform Development](Cross-Platform-Development) - Building for desktop and mobile
 - [API Reference](API) - Detailed API documentation
+- [Signed Commits](CONTRIBUTING.md#signed-commits) - Setting up GPG/SSH for secure contributions
 
 ## Project Overview
 
@@ -31,6 +32,7 @@ QuietDrop is an end-to-end encrypted messaging application built using Rust, wit
 - **Cross-platform support**: Available on desktop (Windows, macOS, Linux) and mobile (Android, iOS) with a unified codebase
 - **Strong Authentication**: Secure user authentication with Argon2id password hashing
 - **Forward Secrecy**: Protection of past communications even if keys are compromised
+- **Secure Development**: Cryptographically signed commits, code reviews, and other security practices
 - **Group Chats**: Support for encrypted group conversations (in development)
 - **File Transfer**: Encrypted file sharing between users (in development)
 
